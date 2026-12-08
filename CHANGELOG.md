@@ -2,6 +2,26 @@
 
 All notable changes to **EdiPrism X12 EDIFACT** are documented in this file.
 
+## [1.2.0] - 2026-12-08
+
+### Added
+- **Zero-Hijack `CMS-0057-F` `FHIR R4 Da Vinci PAS` & `X12 278` Explorer (Free Tier):**
+  - Sniffs only the opening bytes of `.json` files for PAS `$submit`/`$inquire` `Bundle`/`Claim`/`ClaimResponse`/`Parameters` markers (leaving regular `package.json`, `tsconfig.json`, and non-PAS JSON 100% untouched), rendering an offline click-to-line tree of `Patient`, `Coverage`, `Insurer`, `Provider`, `Claim.item`, `reviewAction` (`A1`/`A2`/`A3`/`A4`/`A6`/`CT`/`NA`), and full 6-level `X12 278` (`2000A..2000F`, `EV`/`SS`/`UM`/`HCR`) hierarchies.
+- **Side-by-Side `X12 278 ↔ FHIR PAS` Conceptual Inspector & Semantic `Ctrl+D` Diff (`[Pro]`, `Alt+Shift+P`):**
+  - Clean-room developer debugging aid comparing `ASC X12 278` against `FHIR R4 Da Vinci PAS` JSON (or two PAS revisions) while masking `ISA`/`GS`/`ST` control numbers, timestamps, `Bundle.id`, and `urn:uuid:...` fullUrls.
+- **Offline `CMS-0057-F` Structural Validator (`[Pro]`):**
+  - Validates PAS internal Bundle references (`PAS-REF-001`), US CMS `80840` Luhn NPIs (`PAS-NPI-001` & `X12_278_NPI_INVALID_LUHN`), `reviewAction`/`HCR-01` codes, `278` `HL` parent rules, and `SE01`/`GE01`/`IEA01` trailers locally.
+- **Paired `X12 278` + `FHIR PAS` `HmacSHA256` HIPAA Safe Harbor Scrubber (`[Pro]`, `Alt+Shift+H`):**
+  - Deterministically scrubs paired `278` `.x12` and `PAS` `.json` fixtures under one local session passphrase so Patient names, Member IDs, valid `80840` Luhn NPIs, Prior Auth Ref numbers, and Safe Harbor birth years stay 100% referentially identical for CI tests.
+
+### Fixed
+- **Diff Viewer `Disposer` Hygiene:** Registered delegated `SimpleDiffViewer` instances against the parent `SemanticDelegatingDiffViewer` disposable for zero shutdown leaks across IntelliJ `2025.1`–`2026.3+`.
+
+## [1.1.1] - 2026-12-02
+
+### Changed
+- Migrated deprecated `FileEditorManager.openFile` calls to `OpenFileDescriptor` for clean `2026.3+` compatibility and added a quiet Marketplace review link under the `?` help menu.
+
 ## [1.1.0] - 2026-11-11
 
 ### Added
